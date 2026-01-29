@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<head:AppHdr xmlns:head="urn:iso:std:iso:20022:tech:xsd:head.001.001.02">
+    <head:Fr>
+        <head:FIId>
+            <head:FinInstnId>
+                <head:BICFI>${FROM_BIC}</head:BICFI>
+            </head:FinInstnId>
+        </head:FIId>
+    </head:Fr>
+
+    <head:To>
+        <head:FIId>
+            <head:FinInstnId>
+                <head:BICFI>${TO_BIC}</head:BICFI>
+            </head:FinInstnId>
+        </head:FIId>
+    </head:To>
+
+    <head:BizMsgIdr>${MSG_ID}</head:BizMsgIdr>
+    <head:MsgDefIdr>${MSG_DEF_ID}</head:MsgDefIdr>
+    <head:BizSvc>${BIZ_SERVICE}</head:BizSvc>
+    <head:CreDt>${CREATED_DATE}</head:CreDt>
+</head:AppHdr>
+
+<pacs:Document xmlns:pacs="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+<pacs:FIToFICstmrCdtTrf>
+
+    <pacs:GrpHdr>
+        <pacs:MsgId>${MSG_ID}</pacs:MsgId>
+        <pacs:CreDtTm>${CREATED_DATE}</pacs:CreDtTm>
+        <pacs:NbOfTxs>${NO_OF_TXNS}</pacs:NbOfTxs>
+
+        <pacs:SttlmInf>
+            <pacs:SttlmMtd>${SETTLEMENT_METHOD}</pacs:SttlmMtd>
+        </pacs:SttlmInf>
+    </pacs:GrpHdr>
+
+    <pacs:CdtTrfTxInf>
+
+        <pacs:PmtId>
+            <pacs:InstrId>${INSTR_ID}</pacs:InstrId>
+            <pacs:EndToEndId>${END_TO_END}</pacs:EndToEndId>
+            <pacs:TxId>${TX_ID}</pacs:TxId>
+            <pacs:UETR>${UETR}</pacs:UETR>
+        </pacs:PmtId>
+
+        <pacs:PmtTpInf>
+            <pacs:SvcLvl>
+                <pacs:Cd>${SERVICE_LEVEL}</pacs:Cd>
+            </pacs:SvcLvl>
+
+            ${CATEGORY_PURPOSE_BLOCK}
+            ${LOCAL_INSTRUMENT_BLOCK}
+        </pacs:PmtTpInf>
+
+        <pacs:IntrBkSttlmAmt Ccy="${STTLM_CCY}">
+            ${STTLM_AMT}
+        </pacs:IntrBkSttlmAmt>
+
+        <pacs:IntrBkSttlmDt>${STTLM_DATE}</pacs:IntrBkSttlmDt>
+
+        <pacs:InstdAmt Ccy="${INST_CCY}">
+            ${INST_AMT}
+        </pacs:InstdAmt>
+
+        ${EXCHANGE_RATE_BLOCK}
+
+        <pacs:ChrgBr>${CHARGE_BEARER}</pacs:ChrgBr>
+
+        <!-- Debtor -->
+        <pacs:Dbtr>
+            <pacs:Nm>${DBTR_NAME}</pacs:Nm>
+            <pacs:PstlAdr>
+                <pacs:AdrLine>${DBTR_ADDR1}</pacs:AdrLine>
+                <pacs:AdrLine>${DBTR_ADDR2}</pacs:AdrLine>
+            </pacs:PstlAdr>
+            <pacs:CtryOfRes>${DBTR_COUNTRY}</pacs:CtryOfRes>
+        </pacs:Dbtr>
+
+        <pacs:DbtrAcct>
+            <pacs:Id>
+                <pacs:IBAN>${DBTR_IBAN}</pacs:IBAN>
+            </pacs:Id>
+            <pacs:Ccy>${INST_CCY}</pacs:Ccy>
+        </pacs:DbtrAcct>
+
+        <pacs:DbtrAgt>
+            <pacs:FinInstnId>
+                <pacs:BICFI>${FROM_BIC}</pacs:BICFI>
+            </pacs:FinInstnId>
+        </pacs:DbtrAgt>
+
+        <!-- Creditor -->
+        <pacs:CdtrAgt>
+            <pacs:FinInstnId>
+                <pacs:BICFI>${TO_BIC}</pacs:BICFI>
+            </pacs:FinInstnId>
+        </pacs:CdtrAgt>
+
+        <pacs:Cdtr>
+            <pacs:Nm>${CDTR_NAME}</pacs:Nm>
+            <pacs:PstlAdr>
+                <pacs:AdrLine>${CDTR_ADDR1}</pacs:AdrLine>
+                <pacs:AdrLine>${CDTR_ADDR2}</pacs:AdrLine>
+            </pacs:PstlAdr>
+        </pacs:Cdtr>
+
+        <pacs:CdtrAcct>
+            <pacs:Id>
+                <pacs:IBAN>${CDTR_IBAN}</pacs:IBAN>
+            </pacs:Id>
+        </pacs:CdtrAcct>
+
+        ${REMITTANCE_BLOCK}
+
+    </pacs:CdtTrfTxInf>
+</pacs:FIToFICstmrCdtTrf>
+</pacs:Document>
